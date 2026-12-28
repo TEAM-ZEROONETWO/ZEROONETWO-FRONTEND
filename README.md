@@ -1,9 +1,9 @@
 # ZEROONETWO FRONTEND
 
-> 신한 스퀘어브릿지 청년 해커톤 **영원이** 팀의 프론트엔드 레포지토리입니다.
+[![CI](https://github.com/TEAM-ZEROONETWO/ZEROONETWO-FRONTEND/actions/workflows/ci.yml/badge.svg)](https://github.com/TEAM-ZEROONETWO/ZEROONETWO-FRONTEND/actions/workflows/ci.yml)
 
-고객의 문제를 먼저 감지하고 해결까지 돕는 CS 전용 AI 에이전트를 만들고 있습니다.
-세부 기획은 확정되는 대로 업데이트합니다.
+> 신한 스퀘어브릿지 청년 해커톤 **영원이** 팀의 프론트엔드 레포지토리입니다. <br>
+> 고객의 문제를 먼저 감지하고 해결까지 돕는 CS 전용 AI 에이전트를 만들고 있습니다.
 
 **Web**: https://zeroonetwo-frontend.vercel.app
 
@@ -39,7 +39,8 @@ pnpm dev
 
 http://localhost:3000 에서 확인할 수 있습니다.
 
-백엔드 없이도 목 API(MSW)로 동작합니다. 실제 API를 쓰려면 `.env.local`의 `NEXT_PUBLIC_API_MOCKING`을 비우고 `NEXT_PUBLIC_API_BASE_URL`에 서버 주소를 넣으세요.
+백엔드 없이도 목 API(MSW)로 동작합니다. <br>
+실제 API를 쓰려면 `.env.local`의 `NEXT_PUBLIC_API_MOCKING`을 비우고 `NEXT_PUBLIC_API_BASE_URL`에 서버 주소를 넣으세요.
 
 ### 명령어
 
