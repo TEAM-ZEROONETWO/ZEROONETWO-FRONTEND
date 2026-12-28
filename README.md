@@ -17,7 +17,10 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-http://localhost:3000 에서 확인할 수 있습니다.
+- 데모 쇼핑몰: http://localhost:3000
+- 상담사 어드민: http://localhost:3000/admin
+
+백엔드 없이도 목 API(MSW)로 동작합니다. 실제 API를 쓰려면 `.env.local`의 `NEXT_PUBLIC_API_MOCKING`을 비우세요.
 
 ## 명령어
 

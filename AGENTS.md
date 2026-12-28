@@ -27,6 +27,7 @@ src/
 │  └─ admin/      # 어드민 컴포넌트, 훅, API, 타입
 ├─ components/    # 여러 영역에서 쓰는 공통 UI
 ├─ lib/           # API 클라이언트 등 공통 유틸
+├─ mocks/         # MSW 목 API
 ├─ stores/        # 여러 영역에서 쓰는 Zustand 스토어
 └─ types/         # 여러 영역에서 쓰는 타입
 ```
@@ -54,6 +55,9 @@ src/
 - 서버 컴포넌트를 기본으로 하고, 상태나 이벤트가 필요한 가장 작은 컴포넌트에만 `"use client"`를 붙인다.
 - 서버 데이터는 TanStack Query로, 화면 상태는 Zustand나 `useState`로 관리한다. 서버 데이터를 Zustand에 복사하지 않는다.
 - `cacheComponents`가 켜져 있다. 요청 시점 데이터를 다루기 전에 `node_modules/next/dist/docs/`의 관련 문서를 확인한다.
+- API 호출은 `@/lib/api-client`의 `api`를 쓴다. 실패하면 `ApiError`가 던져진다.
+- 쿼리는 영역별 `api/` 폴더에 `queryOptions`로 정의하고, query key는 `[대상, 종류, 조건]` 순서로 쓴다. 예시는 `src/features/admin/api/inquiries.ts`에 있다.
+- API 명세가 나오기 전에는 `src/mocks/handlers/`에 목 응답을 추가한다. `NEXT_PUBLIC_API_MOCKING=enabled`일 때만 동작한다.
 - 스타일은 Tailwind CSS 클래스로 작성한다.
 - `any`를 쓰지 않는다. 다른 폴더의 코드는 `@/` 경로로 import한다.
 - `NEXT_PUBLIC_` 환경 변수는 브라우저에 노출되므로 비밀 값을 넣지 않는다. 환경 변수를 추가하면 `.env.example`도 수정한다.
