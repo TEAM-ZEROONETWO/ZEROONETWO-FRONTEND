@@ -1,13 +1,33 @@
-# ZEROONETWO-FRONTEND
-영원히영원이...
+# ZEROONETWO FRONTEND
 
-주문·배송 데이터에서 문제를 먼저 감지하고, 하나의 대화창에서 해결까지 이어가는 CS 전용 AI 에이전트의 프론트엔드입니다.
+> 신한 스퀘어브릿지 청년 해커톤 **영원이** 팀의 프론트엔드 레포지토리입니다.
 
-## 기술 스택
+고객의 문제를 먼저 감지하고 해결까지 돕는 CS 전용 AI 에이전트를 만들고 있습니다.
+서비스 이름과 세부 기획은 확정되는 대로 업데이트합니다.
 
-Next.js (App Router) · TypeScript · Tailwind CSS · Zustand · TanStack Query
+**Web**: https://zeroonetwo-frontend.vercel.app
 
-## 시작하기
+## 📖 화면 구성
+
+| 영역 | 경로 | 설명 |
+| --- | --- | --- |
+| CS 에이전트 | 쇼핑몰 화면 위 | 고객이 문의하고 진행 상황을 확인하는 대화창 |
+| 어드민 | `/admin` | 상담사가 문의를 확인하고 관리하는 화면 |
+| 데모 쇼핑몰 | `/` | 에이전트 시연용 목업 쇼핑몰 |
+
+## 🛠️ Tech Stack
+
+| Category | Stack |
+| --- | --- |
+| Language | TypeScript |
+| Framework | Next.js 16 (App Router), React 19 |
+| Styling | Tailwind CSS 4 |
+| State / Data | Zustand, TanStack Query |
+| Mock / Test | MSW, Playwright |
+| Code Quality | ESLint, Prettier, Husky, lint-staged, commitlint |
+| CI / Deploy | GitHub Actions, CodeRabbit, Vercel |
+
+## 🚀 Getting Started
 
 Node.js 24, pnpm 11이 필요합니다.
 
@@ -17,12 +37,11 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-- 데모 쇼핑몰: http://localhost:3000
-- 상담사 어드민: http://localhost:3000/admin
+http://localhost:3000 에서 확인할 수 있습니다.
 
-백엔드 없이도 목 API(MSW)로 동작합니다. 실제 API를 쓰려면 `.env.local`의 `NEXT_PUBLIC_API_MOCKING`을 비우세요.
+백엔드 없이도 목 API(MSW)로 동작합니다. 실제 API를 쓰려면 `.env.local`의 `NEXT_PUBLIC_API_MOCKING`을 비우고 `NEXT_PUBLIC_API_BASE_URL`에 서버 주소를 넣으세요.
 
-## 명령어
+### 명령어
 
 | 명령어 | 설명 |
 | --- | --- |
@@ -31,9 +50,33 @@ pnpm dev
 | `pnpm start` | 빌드 결과 실행 |
 | `pnpm lint` | ESLint 검사 |
 | `pnpm typecheck` | 타입 검사 |
+| `pnpm test:e2e` | 핵심 화면 흐름 테스트 (Chrome 필요) |
 | `pnpm format` | Prettier로 코드 정리 |
 | `pnpm format:check` | Prettier 검사만 실행 |
 
-## 협업 규칙
+## 📂 Project Structure
+
+```
+src
+├── app
+│   ├── (demo)        # 데모 쇼핑몰
+│   └── admin         # 상담사 어드민
+├── features
+│   ├── agent         # CS 에이전트
+│   └── admin         # 어드민 기능
+├── components        # 공통 UI
+├── lib               # API 클라이언트, 공통 설정
+├── mocks             # MSW 목 API
+└── types             # 공통 타입
+e2e                   # Playwright 테스트
+```
+
+## 🤝 협업 규칙
 
 브랜치, 커밋, 이슈, PR 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요.
+
+## 👥 Contributors
+
+| GitHub | 역할 |
+| --- | --- |
+| [@minnngo](https://github.com/minnngo) | Frontend |
