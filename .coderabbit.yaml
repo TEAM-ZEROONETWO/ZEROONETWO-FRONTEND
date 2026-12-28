@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+
+reviews:
+  profile: chill
+  # 리뷰는 의견만 남기고, 병합 여부는 사람이 결정한다.
+  request_changes_workflow: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - ^develop$
+  path_filters:
+    - "!pnpm-lock.yaml"
+    - "!next-env.d.ts"
+    - "!.next/**"
+    - "!public/mockServiceWorker.js"
+  path_instructions:
+    - path: "src/**/*.{ts,tsx}"
+      instructions: |
+        - 버그, 타입 안전성, 접근성, 불필요한 리렌더링을 우선해서 본다.
+        - Prettier와 ESLint가 잡는 스타일 문제는 언급하지 않는다.
+        - 불필요한 "use client"와 서버 데이터를 Zustand에 복사하는 코드를 지적한다.
+    - path: "src/features/agent/**"
+      instructions: |
+        - 목업 쇼핑몰(demo)이나 features/admin 코드를 import하면 지적한다.
+        - 로딩, 전송 실패, 연결 끊김 상태가 처리되는지 확인한다.
+    - path: "src/app/(demo)/**"
+      instructions: |
+        - 시연용 목업이므로 동작을 막는 버그만 지적한다.
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - AGENTS.md
+      - CONTRIBUTING.md

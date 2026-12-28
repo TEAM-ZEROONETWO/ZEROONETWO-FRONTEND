@@ -1,17 +1,17 @@
 "use client";
 
+import { QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { ReactNode } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-let browserQueryClient: QueryClient | undefined;
-
-function getQueryClient() {
-  // 서버에서는 요청마다 새로 만들고, 브라우저에서는 하나를 계속 재사용한다.
-  if (typeof window === "undefined") return new QueryClient();
-  browserQueryClient ??= new QueryClient();
-  return browserQueryClient;
-}
+import { getQueryClient } from "@/lib/query-client";
 
 export function Providers({ children }: { children: ReactNode }) {
-  return <QueryClientProvider client={getQueryClient()}>{children}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={getQueryClient()}>
+      {children}
+      {/* 개발 환경에서만 보인다. 오른쪽 아래는 에이전트 버튼 자리다. */}
+      <ReactQueryDevtools buttonPosition="top-right" />
+    </QueryClientProvider>
+  );
 }
