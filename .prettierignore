@@ -4,3 +4,5 @@ next-env.d.ts
 AGENTS.md
 *.md
 public/mockServiceWorker.js
+test-results
+playwright-report

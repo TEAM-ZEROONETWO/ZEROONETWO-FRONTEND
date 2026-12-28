@@ -9,6 +9,7 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@tanstack/eslint-plugin-query": "^5.108.10",
     "@tanstack/react-query-devtools": "^5.108.10",

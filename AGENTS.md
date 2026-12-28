@@ -47,8 +47,11 @@ src/
 | `pnpm typecheck` | 타입 검사 |
 | `pnpm format` | Prettier 적용 |
 | `pnpm build` | 프로덕션 빌드 |
+| `pnpm test:e2e` | Playwright로 핵심 화면 흐름 테스트 |
 
-코드를 수정했으면 `pnpm lint`, `pnpm typecheck`, `pnpm format:check`를 통과시킨다. 라우트나 설정을 바꿨으면 `pnpm build`도 확인한다.
+코드를 수정했으면 `pnpm lint`, `pnpm typecheck`, `pnpm format:check`를 통과시킨다. 화면 동작, 라우트, 설정을 바꿨으면 `pnpm test:e2e`도 통과시킨다. 이 명령은 빌드까지 확인한다.
+
+`e2e/`에는 시연에 쓰는 핵심 흐름만 테스트로 남긴다. 요소는 클래스가 아니라 역할과 화면 문구로 찾는다.
 
 ## 코드 규칙
 

@@ -38,6 +38,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // MSW가 생성하는 파일
     "public/mockServiceWorker.js",
+    // Playwright가 생성하는 폴더
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 
