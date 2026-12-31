@@ -1,16 +1,24 @@
+import Link from "next/link";
+
+import { Accordion } from "@/features/demo/components/accordion";
 import { CompanyActions } from "@/features/demo/components/company-actions";
+import { CompanyIntro } from "@/features/demo/components/company-intro";
+import { CompanyReviewItem } from "@/features/demo/components/company-review";
 import { PaymentTags } from "@/features/demo/components/company-summary";
+import { CompanyTabs } from "@/features/demo/components/company-tabs";
 import { SubHeader } from "@/features/demo/components/header";
 import { Icon } from "@/features/demo/components/icon";
+import { LikeButton } from "@/features/demo/components/like-button";
 import { Photo } from "@/features/demo/components/photo";
+import { PhotoStrip } from "@/features/demo/components/photo-strip";
 import { Divider, Screen } from "@/features/demo/components/screen";
 import type { Company } from "@/features/demo/data/companies";
 import {
   COMPANY_DOCUMENTS,
   COMPANY_FACTS,
-  COMPANY_INTRO,
   COMPANY_PHOTOS,
   COMPANY_PRICES,
+  COMPANY_QUESTIONS,
   COMPANY_REVIEWS,
   COMPANY_SERVICES,
   REVIEW_KEYWORDS,
@@ -18,11 +26,11 @@ import {
 
 export function CompanyScreen({ company }: { company: Company }) {
   const tabs = [
-    { label: "업체 정보", href: "#info" },
-    { label: "활동 사진", href: "#photos" },
-    { label: "예상 견적", href: "#prices" },
-    { label: `리뷰 ${company.reviewCount}`, href: "#reviews" },
-    { label: "질문/답변" },
+    { id: "info", label: "업체 정보" },
+    { id: "photos", label: "활동 사진" },
+    { id: "prices", label: "예상 견적" },
+    { id: "reviews", label: `리뷰 ${company.reviewCount}` },
+    { id: "questions", label: "질문/답변" },
   ];
 
   return (
@@ -36,7 +44,7 @@ export function CompanyScreen({ company }: { company: Company }) {
           <div className="flex items-center gap-4">
             <h2 className="flex-1 text-headline">{company.name}</h2>
             <Icon name="share" />
-            <Icon name="heart" />
+            <LikeButton companyId={company.id} />
           </div>
           <p className="flex items-center gap-[3px] text-body text-demo-description">
             <Icon name="star" size={18} className="text-demo-star" />
@@ -49,20 +57,7 @@ export function CompanyScreen({ company }: { company: Company }) {
         </div>
       </section>
 
-      <nav
-        aria-label="업체 상세 메뉴"
-        className="flex scrollbar-none gap-6 overflow-x-auto border-b border-demo-line pl-4 text-body whitespace-nowrap text-demo-caption"
-      >
-        {tabs.map((tab, index) => (
-          <a
-            key={tab.label}
-            href={tab.href}
-            className={`py-2.5 ${index === 0 ? "border-b-2 border-demo-title font-medium text-demo-title" : ""}`}
-          >
-            {tab.label}
-          </a>
-        ))}
-      </nav>
+      <CompanyTabs tabs={tabs} />
 
       <section id="info" className="flex flex-col gap-3.5 px-4 py-6">
         <div className="flex items-center justify-between">
@@ -88,23 +83,13 @@ export function CompanyScreen({ company }: { company: Company }) {
 
       <section className="flex flex-col gap-3 border-t border-demo-line px-4 pt-6 pb-7">
         <h3 className="text-title">소개글</h3>
-        <p className="text-body whitespace-pre-line">{COMPANY_INTRO}</p>
-        <p className="flex h-11 items-center justify-center gap-1 rounded-md border border-demo-line text-body font-medium">
-          소개글 전체 보기
-          <Icon name="down" size={16} />
-        </p>
+        <CompanyIntro />
       </section>
       <Divider />
 
       <section id="photos" className="flex flex-col gap-3 py-6">
-        <h3 className="px-4 text-title">활동 사진 24</h3>
-        <ul className="flex scrollbar-none gap-2 overflow-x-auto px-4">
-          {COMPANY_PHOTOS.map((photo) => (
-            <li key={photo} className="shrink-0">
-              <Photo src={photo} alt="" width={120} height={120} className="size-30 rounded-lg" />
-            </li>
-          ))}
-        </ul>
+        <h3 className="px-4 text-title">활동 사진 {COMPANY_PHOTOS.length}</h3>
+        <PhotoStrip photos={COMPANY_PHOTOS} photoClassName="size-30" className="px-4" />
       </section>
 
       <section className="flex flex-col gap-3 border-t border-demo-line px-4 pt-6 pb-7">
@@ -138,10 +123,13 @@ export function CompanyScreen({ company }: { company: Company }) {
           <Icon name="star" size={28} className="text-demo-star" />
           <strong className="text-headline">{company.rating}</strong>
           <span className="flex-1 text-body text-demo-caption">({company.reviewCount})</span>
-          <span className="flex items-center text-caption text-demo-description">
+          <Link
+            href={`/companies/${company.id}/reviews`}
+            className="flex items-center text-caption text-demo-description"
+          >
             전체 보기
             <Icon name="next" size={16} />
-          </span>
+          </Link>
         </div>
         <ul className="flex flex-col gap-3 text-body font-medium">
           {REVIEW_KEYWORDS.map((keyword) => (
@@ -159,31 +147,15 @@ export function CompanyScreen({ company }: { company: Company }) {
             </li>
           ))}
         </ul>
-        {COMPANY_REVIEWS.map((review) => (
-          <article key={review.author} className="flex flex-col gap-2 pt-4">
-            <p className="flex items-center gap-1.5">
-              <span className="text-body font-medium">{review.author}</span>
-              <Icon name="star" size={14} className="text-demo-star" />
-              <span className="text-caption font-medium">{review.rating}</span>
-              <span className="text-caption text-demo-caption">{review.info}</span>
-            </p>
-            <p className="text-body">{review.text}</p>
-            {review.photos.length > 0 && (
-              <div className="flex gap-2">
-                {review.photos.map((photo) => (
-                  <Photo
-                    key={photo}
-                    src={photo}
-                    alt="리뷰 사진"
-                    width={88}
-                    height={88}
-                    className="size-22 rounded-lg"
-                  />
-                ))}
-              </div>
-            )}
-          </article>
+        {COMPANY_REVIEWS.slice(0, 2).map((review) => (
+          <CompanyReviewItem key={review.author} review={review} />
         ))}
+      </section>
+      <Divider />
+
+      <section id="questions" className="pt-6 pb-7">
+        <h3 className="px-4 pb-1 text-title">질문/답변</h3>
+        <Accordion items={COMPANY_QUESTIONS} />
       </section>
     </Screen>
   );

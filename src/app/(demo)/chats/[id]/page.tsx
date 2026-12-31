@@ -7,6 +7,9 @@ import { ChatScreen } from "@/features/demo/screens/chat-screen";
 
 export const metadata: Metadata = { title: "업체 채팅" };
 
+// 빌드할 때 모두 만들어 두는 화면이라 기다리는 동안 보여 줄 화면이 필요 없다.
+export const instant = false;
+
 export function generateStaticParams() {
   return CHATS.map(({ companyId }) => ({ id: companyId }));
 }

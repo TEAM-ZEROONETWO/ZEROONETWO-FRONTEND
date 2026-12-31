@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { SERVICE_CATEGORIES } from "@/features/demo/data/services";
+import { SERVICE_CATEGORIES, SERVICES } from "@/features/demo/data/services";
 import { useDemoStore } from "@/features/demo/stores/demo-store";
 
 import { BottomSheet } from "./bottom-sheet";
@@ -38,9 +38,16 @@ export function ServiceSheet({ initialCategoryId = "moving", onClose }: ServiceS
       .filter((group) => group.services.length > 0),
   })).filter((category) => !search || category.groups.length > 0);
 
-  const selectService = (name: string) => {
-    startRequest(name);
-    router.push("/request");
+  const findDetail = (name: string) => SERVICES.find((service) => service.name === name);
+
+  const selectService = (name: string, canRequest = false) => {
+    if (canRequest) {
+      startRequest(name);
+      router.push("/request");
+      return;
+    }
+    const detail = findDetail(name);
+    if (detail) router.push(`/services/${detail.id}`);
   };
 
   return (
@@ -95,8 +102,8 @@ export function ServiceSheet({ initialCategoryId = "moving", onClose }: ServiceS
                     <button
                       key={service.name}
                       type="button"
-                      disabled={!service.canRequest}
-                      onClick={() => selectService(service.name)}
+                      disabled={!service.canRequest && !findDetail(service.name)}
+                      onClick={() => selectService(service.name, service.canRequest)}
                       className={`flex w-full items-center justify-between px-4 text-left enabled:cursor-pointer ${service.description ? "h-[59px]" : "h-12.5"}`}
                     >
                       <span>

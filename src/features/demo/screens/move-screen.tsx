@@ -7,6 +7,7 @@ import { CompanySummary } from "@/features/demo/components/company-summary";
 import { SubHeader } from "@/features/demo/components/header";
 import { Icon, type IconName } from "@/features/demo/components/icon";
 import { InfoRow } from "@/features/demo/components/info-row";
+import { ReviewLink } from "@/features/demo/components/review-link";
 import { Divider, Screen } from "@/features/demo/components/screen";
 import { StatusBadge } from "@/features/demo/components/tag";
 import { COMPANIES } from "@/features/demo/data/companies";
@@ -57,9 +58,7 @@ export function MoveScreen() {
         <ButtonLink variant="outline" href={`/chats/${company.id}`}>
           업체와 채팅
         </ButtonLink>
-        <span className="flex h-13 items-center justify-center rounded-md border border-demo-line text-title">
-          리뷰 쓰기
-        </span>
+        <ReviewLink />
       </div>
       <Divider />
 

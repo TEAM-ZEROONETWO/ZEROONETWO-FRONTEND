@@ -25,18 +25,31 @@ interface RequestDraft {
   itemIds: string[];
 }
 
+export interface MyReview {
+  rating: number;
+  keywords: string[];
+  text: string;
+}
+
 interface DemoState {
   request: RequestDraft;
   hasRequested: boolean;
   bookedCompanyId: string | null;
   /** 이사 후 체크리스트에서 확인한 짐 */
   checkedItemIds: string[];
+  likedCompanyIds: string[];
+  myReview: MyReview | null;
   startRequest: (service: string) => void;
   updateRequest: (draft: Partial<RequestDraft>) => void;
   submitRequest: () => void;
   book: (companyId: string) => void;
   toggleChecked: (itemId: string) => void;
+  toggleLiked: (companyId: string) => void;
+  submitReview: (review: MyReview) => void;
 }
+
+const toggleId = (ids: string[], id: string) =>
+  ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id];
 
 const ALL_ITEM_IDS = MOVING_ITEMS.map((item) => item.id);
 
@@ -56,14 +69,15 @@ export const useDemoStore = create<DemoState>((set) => ({
   hasRequested: false,
   bookedCompanyId: null,
   checkedItemIds: ALL_ITEM_IDS.filter((id) => id !== "monitor" && id !== "book-box"),
+  likedCompanyIds: ["hangyeol", "saebom"],
+  myReview: null,
   startRequest: (service) => set({ request: { ...INITIAL_REQUEST, service, step: "type" } }),
   updateRequest: (draft) => set((state) => ({ request: { ...state.request, ...draft } })),
   submitRequest: () => set({ hasRequested: true }),
   book: (companyId) => set({ bookedCompanyId: companyId }),
   toggleChecked: (itemId) =>
-    set((state) => ({
-      checkedItemIds: state.checkedItemIds.includes(itemId)
-        ? state.checkedItemIds.filter((id) => id !== itemId)
-        : [...state.checkedItemIds, itemId],
-    })),
+    set((state) => ({ checkedItemIds: toggleId(state.checkedItemIds, itemId) })),
+  toggleLiked: (companyId) =>
+    set((state) => ({ likedCompanyIds: toggleId(state.likedCompanyIds, companyId) })),
+  submitReview: (review) => set({ myReview: review }),
 }));

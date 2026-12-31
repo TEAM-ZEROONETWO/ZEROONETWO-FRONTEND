@@ -1,15 +1,9 @@
 import Link from "next/link";
 
 import { SubHeader } from "@/features/demo/components/header";
-import { Icon, type IconName } from "@/features/demo/components/icon";
+import { Icon } from "@/features/demo/components/icon";
+import { MyStats } from "@/features/demo/components/my-stats";
 import { Screen } from "@/features/demo/components/screen";
-
-const STATS: { label: string; count: number; icon: IconName; iconClassName?: string }[] = [
-  { label: "받은 견적", count: 4, icon: "quote" },
-  { label: "예약", count: 1, icon: "truck" },
-  { label: "찜한 업체", count: 2, icon: "heart" },
-  { label: "내 리뷰", count: 0, icon: "star", iconClassName: "text-demo-star" },
-];
 
 // href가 없는 메뉴는 시연에 쓰지 않아 모양만 보여 준다.
 const MENUS: { title: string; items: { label: string; href?: string }[] }[] = [
@@ -17,16 +11,16 @@ const MENUS: { title: string; items: { label: string; href?: string }[] }[] = [
     title: "내 이용 내역",
     items: [
       { label: "예약한 이사", href: "/move" },
-      { label: "작성한 리뷰" },
-      { label: "쿠폰함" },
+      { label: "작성한 리뷰", href: "/my/reviews" },
+      { label: "쿠폰함", href: "/my/coupons" },
       { label: "알림 설정", href: "/notifications/settings" },
     ],
   },
   {
     title: "고객센터",
     items: [
-      { label: "공지사항" },
-      { label: "자주 묻는 질문" },
+      { label: "공지사항", href: "/my/notices" },
+      { label: "자주 묻는 질문", href: "/my/faq" },
       { label: "고객 상담" },
       { label: "서비스 이용약관" },
       { label: "개인정보 처리방침" },
@@ -49,15 +43,7 @@ export function MyScreen() {
       </section>
 
       <div className="flex flex-col gap-3 px-4 pt-4 pb-10">
-        <dl className="flex rounded-xl bg-white py-4.5">
-          {STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-1 flex-col items-center gap-1">
-              <Icon name={stat.icon} className={stat.iconClassName} />
-              <dt className="text-caption text-demo-description">{stat.label}</dt>
-              <dd className="text-title">{stat.count}</dd>
-            </div>
-          ))}
-        </dl>
+        <MyStats />
 
         {MENUS.map((menu) => (
           <section key={menu.title} className="rounded-xl bg-white pt-4.5 pb-2">
