@@ -14,7 +14,7 @@ export function LikeButton({ companyId }: { companyId: string }) {
       aria-label="찜하기"
       aria-pressed={isLiked}
       onClick={() => toggleLiked(companyId)}
-      className="cursor-pointer"
+      className="cursor-pointer transition-transform duration-200 active:scale-75"
     >
       <Icon name="heart" className={isLiked ? "text-demo-primary [&_path]:fill-current" : ""} />
     </button>

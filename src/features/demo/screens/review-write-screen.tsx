@@ -51,12 +51,12 @@ export function ReviewWriteScreen() {
               aria-label={`${value}점`}
               aria-pressed={value === rating}
               onClick={() => setRating(value)}
-              className="cursor-pointer"
+              className="cursor-pointer transition-transform duration-200 active:scale-75"
             >
               <Icon
                 name="star"
                 size={38}
-                className={value <= rating ? "text-demo-star" : "text-demo-line"}
+                className={`transition-colors ${value <= rating ? "text-demo-star" : "text-demo-line"}`}
               />
             </button>
           ))}

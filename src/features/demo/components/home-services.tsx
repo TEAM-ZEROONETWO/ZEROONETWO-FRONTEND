@@ -6,6 +6,7 @@ import { SERVICE_CATEGORIES } from "@/features/demo/data/services";
 
 import { Icon } from "./icon";
 import { Photo } from "./photo";
+import { Presence } from "./presence";
 import { ServiceSheet } from "./service-sheet";
 
 export function HomeServices() {
@@ -43,9 +44,14 @@ export function HomeServices() {
           </li>
         ))}
       </ul>
-      {openCategoryId && (
-        <ServiceSheet initialCategoryId={openCategoryId} onClose={() => setOpenCategoryId(null)} />
-      )}
+      <Presence>
+        {openCategoryId && (
+          <ServiceSheet
+            initialCategoryId={openCategoryId}
+            onClose={() => setOpenCategoryId(null)}
+          />
+        )}
+      </Presence>
     </>
   );
 }

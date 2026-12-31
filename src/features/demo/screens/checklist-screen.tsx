@@ -29,7 +29,7 @@ export function ChecklistScreen() {
         </h2>
         <div className="h-1.5 overflow-hidden rounded-[3px] bg-demo-line">
           <div
-            className="h-full bg-demo-primary transition-[width]"
+            className="h-full bg-demo-primary transition-[width] duration-500 ease-demo"
             style={{ width: `${(checkedCount / MOVING_ITEMS.length) * 100}%` }}
           />
         </div>

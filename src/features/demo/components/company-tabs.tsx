@@ -11,6 +11,7 @@ interface CompanyTabsProps {
 /** 누르면 그 내용으로 내려가고, 화면을 내리면 지금 보는 내용이 표시된다. */
 export function CompanyTabs({ tabs }: CompanyTabsProps) {
   const navRef = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState(tabs[0].id);
 
   useEffect(() => {
@@ -32,6 +33,14 @@ export function CompanyTabs({ tabs }: CompanyTabsProps) {
     return () => main.removeEventListener("scroll", updateActive);
   }, [tabs]);
 
+  useEffect(() => {
+    const area = scrollRef.current;
+    const tab = area?.querySelector<HTMLElement>("[aria-current]");
+    if (!area || !tab) return;
+    const center = tab.offsetLeft - area.offsetLeft - (area.clientWidth - tab.offsetWidth) / 2;
+    area.scrollTo({ left: center, behavior: "smooth" });
+  }, [activeId]);
+
   const goTo = (event: MouseEvent, id: string) => {
     const nav = navRef.current;
     const main = nav?.closest("main");
@@ -49,7 +58,7 @@ export function CompanyTabs({ tabs }: CompanyTabsProps) {
       aria-label="업체 상세 메뉴"
       className="sticky top-0 z-10 border-b border-demo-line bg-white"
     >
-      <HorizontalScroll>
+      <HorizontalScroll scrollRef={scrollRef}>
         <div className="flex w-max gap-6 px-4 text-body whitespace-nowrap text-demo-caption">
           {tabs.map((tab) => (
             <a

@@ -9,6 +9,7 @@ import { SubHeader } from "@/features/demo/components/header";
 import { Icon } from "@/features/demo/components/icon";
 import { ItemPhotoUploader } from "@/features/demo/components/item-photo-uploader";
 import { ItemPicker } from "@/features/demo/components/item-picker";
+import { Presence } from "@/features/demo/components/presence";
 import { Screen } from "@/features/demo/components/screen";
 import {
   REQUEST_PROGRESS,
@@ -39,7 +40,9 @@ export function RequestScreen() {
   useEffect(() => {
     // 앞 질문이 남아 있을 때만 새 질문이 보이도록 아래로 내린다.
     if (step !== "type")
-      endRef.current?.closest("main")?.scrollTo({ top: endRef.current.offsetTop });
+      endRef.current
+        ?.closest("main")
+        ?.scrollTo({ top: endRef.current.offsetTop, behavior: "smooth" });
   }, [step]);
 
   return (
@@ -58,7 +61,7 @@ export function RequestScreen() {
               className="h-1 shrink-0 bg-demo-primary-soft"
             >
               <div
-                className="h-full rounded-r-xs bg-demo-primary transition-[width]"
+                className="h-full rounded-r-xs bg-demo-primary transition-[width] duration-500 ease-demo"
                 style={{ width: `${REQUEST_PROGRESS[step]}%` }}
               />
             </div>
@@ -151,24 +154,26 @@ export function RequestScreen() {
         <div ref={endRef} />
       </Screen>
 
-      {isDateOpen && (
-        <DateTimeSheets
-          date={request.date}
-          time={request.time}
-          onClose={() => setIsDateOpen(false)}
-          onSubmit={(date, time) => {
-            updateRequest({ date, time, step: "flexible" });
-            setIsDateOpen(false);
-          }}
-        />
-      )}
+      <Presence>
+        {isDateOpen && (
+          <DateTimeSheets
+            date={request.date}
+            time={request.time}
+            onClose={() => setIsDateOpen(false)}
+            onSubmit={(date, time) => {
+              updateRequest({ date, time, step: "flexible" });
+              setIsDateOpen(false);
+            }}
+          />
+        )}
+      </Presence>
     </>
   );
 }
 
 function Question({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-[268px] rounded-[20px] rounded-tl-sm bg-white px-[19px] py-3.5 text-body shadow-demo-bubble">
+    <p className="max-w-[268px] animate-demo-rise rounded-[20px] rounded-tl-sm bg-white px-[19px] py-3.5 text-body shadow-demo-bubble">
       {children}
     </p>
   );
@@ -176,7 +181,7 @@ function Question({ children }: { children: ReactNode }) {
 
 function Answer({ children, onEdit }: { children: ReactNode; onEdit?: () => void }) {
   return (
-    <div className="flex flex-col items-end gap-[5px] self-end py-2">
+    <div className="flex animate-demo-rise flex-col items-end gap-[5px] self-end py-2">
       <p className="rounded-[20px] rounded-tr-sm bg-demo-primary-strong px-[19px] py-3.5 text-body text-white shadow-demo-bubble">
         {children}
       </p>
@@ -202,7 +207,7 @@ interface AnswerCardProps {
 function AnswerCard({ title, children, className = "" }: AnswerCardProps) {
   return (
     <section
-      className={`flex w-[268px] flex-col rounded-[20px] rounded-tl-[3px] bg-white px-[19px] pt-3.5 pb-4 text-body shadow-demo-bubble ${className}`}
+      className={`flex w-[268px] animate-demo-rise flex-col rounded-[20px] rounded-tl-[3px] bg-white px-[19px] pt-3.5 pb-4 text-body shadow-demo-bubble ${className}`}
     >
       {title && <h2>{title}</h2>}
       {children}

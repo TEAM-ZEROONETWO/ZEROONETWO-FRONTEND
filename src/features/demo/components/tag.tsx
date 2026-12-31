@@ -21,7 +21,7 @@ export function Tag({ tone, children }: { tone: TagTone; children: ReactNode }) 
 export function StatusBadge({ tone, children }: { tone: TagTone; children: ReactNode }) {
   return (
     <span
-      className={`shrink-0 rounded-lg px-2 py-1 text-caption font-medium whitespace-nowrap ${TONES[tone]}`}
+      className={`shrink-0 rounded-lg px-2 py-1 text-caption font-medium whitespace-nowrap transition-colors ${TONES[tone]}`}
     >
       {children}
     </span>

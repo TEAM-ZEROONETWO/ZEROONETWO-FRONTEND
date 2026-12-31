@@ -7,6 +7,7 @@ import { BottomSheet } from "@/features/demo/components/bottom-sheet";
 import { Button } from "@/features/demo/components/button";
 import { CompanySummary } from "@/features/demo/components/company-summary";
 import { Icon } from "@/features/demo/components/icon";
+import { Presence } from "@/features/demo/components/presence";
 import { QuotesHeader } from "@/features/demo/components/quotes-header";
 import { Divider, Screen } from "@/features/demo/components/screen";
 import { ServiceSheet } from "@/features/demo/components/service-sheet";
@@ -41,7 +42,7 @@ function EmptyQuotes() {
           시작하기
         </Button>
       </Screen>
-      {isSheetOpen && <ServiceSheet onClose={() => setIsSheetOpen(false)} />}
+      <Presence>{isSheetOpen && <ServiceSheet onClose={() => setIsSheetOpen(false)} />}</Presence>
     </>
   );
 }
@@ -101,28 +102,30 @@ function QuoteList() {
           ))}
         </ul>
       </Screen>
-      {isSortOpen && (
-        <BottomSheet title="정렬" onClose={() => setIsSortOpen(false)} className="pb-8">
-          <ul>
-            {SORTS.map((option) => (
-              <li key={option.name}>
-                <button
-                  type="button"
-                  aria-pressed={option === sort}
-                  onClick={() => {
-                    setSort(option);
-                    setIsSortOpen(false);
-                  }}
-                  className={`flex h-13 w-full cursor-pointer items-center justify-between px-5 text-body ${option === sort ? "font-medium text-demo-primary" : ""}`}
-                >
-                  {option.name}
-                  {option === sort && <Icon name="check" size={20} />}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </BottomSheet>
-      )}
+      <Presence>
+        {isSortOpen && (
+          <BottomSheet title="정렬" onClose={() => setIsSortOpen(false)} className="pb-8">
+            <ul>
+              {SORTS.map((option) => (
+                <li key={option.name}>
+                  <button
+                    type="button"
+                    aria-pressed={option === sort}
+                    onClick={() => {
+                      setSort(option);
+                      setIsSortOpen(false);
+                    }}
+                    className={`flex h-13 w-full cursor-pointer items-center justify-between px-5 text-body ${option === sort ? "font-medium text-demo-primary" : ""}`}
+                  >
+                    {option.name}
+                    {option === sort && <Icon name="check" size={20} />}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </BottomSheet>
+        )}
+      </Presence>
     </>
   );
 }

@@ -39,7 +39,7 @@ export function PushScreen({ push }: { push: PushNotification }) {
       <div className="absolute inset-x-2 bottom-11.5 flex flex-col gap-4">
         <Link
           href={push.href}
-          className="flex items-center gap-3 rounded-3xl border border-white/30 bg-white/56 p-3.5 text-demo-title backdrop-blur-lg"
+          className="flex animate-demo-rise items-center gap-3 rounded-3xl border border-white/30 bg-white/56 p-3.5 text-demo-title backdrop-blur-lg [animation-delay:250ms]"
         >
           <Image src="/demo/app-icon.svg" alt="짐줘" width={40} height={40} />
           <span className="flex flex-1 flex-col gap-px">

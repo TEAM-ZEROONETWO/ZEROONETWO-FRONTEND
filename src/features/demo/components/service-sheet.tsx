@@ -41,6 +41,8 @@ export function ServiceSheet({ initialCategoryId = "moving", onClose }: ServiceS
   const findDetail = (name: string) => SERVICES.find((service) => service.name === name);
 
   const selectService = (name: string, canRequest = false) => {
+    // 닫지 않고 이동하면 뒤로 왔을 때 시트가 열린 채로 남는다.
+    onClose();
     if (canRequest) {
       startRequest(name);
       router.push("/request");

@@ -3,6 +3,9 @@
 import { type PointerEvent, type ReactNode, type RefObject, useRef } from "react";
 
 const DRAG_THRESHOLD = 5;
+/** 놓은 뒤 1ms마다 남는 속도의 비율 */
+const FRICTION = 0.996;
+const MIN_SPEED = 0.02;
 
 interface HorizontalScrollProps {
   children: ReactNode;
@@ -24,14 +27,40 @@ export function HorizontalScroll({
   const ownRef = useRef<HTMLDivElement>(null);
   const ref = scrollRef ?? ownRef;
   const hasDragged = useRef(false);
+  const glideFrame = useRef(0);
+
+  const stopGlide = () => cancelAnimationFrame(glideFrame.current);
+
+  /** 놓은 속도(px/ms)로 조금 더 미끄러지다 멈춘다. */
+  const glide = (area: HTMLElement, startSpeed: number) => {
+    let speed = startSpeed;
+    let position = area.scrollLeft;
+    let lastTime = performance.now();
+
+    const step = (time: number) => {
+      const elapsed = Math.max(0, time - lastTime);
+      lastTime = time;
+      position += speed * elapsed;
+      speed *= FRICTION ** elapsed;
+      area.scrollLeft = position;
+      const isAtEdge = position <= 0 || position >= area.scrollWidth - area.clientWidth;
+      if (Math.abs(speed) > MIN_SPEED && !isAtEdge)
+        glideFrame.current = requestAnimationFrame(step);
+    };
+    glideFrame.current = requestAnimationFrame(step);
+  };
 
   const startDrag = (event: PointerEvent) => {
+    stopGlide();
     hasDragged.current = false;
     const area = ref.current;
     if (!area || event.pointerType !== "mouse" || event.button !== 0) return;
 
     const startX = event.clientX;
     const startLeft = area.scrollLeft;
+    let speed = 0;
+    let lastX = startX;
+    let lastTime = event.timeStamp;
 
     const drag = (move: globalThis.PointerEvent) => {
       const distance = move.clientX - startX;
@@ -39,13 +68,23 @@ export function HorizontalScroll({
       hasDragged.current = true;
       area.style.scrollSnapType = "none";
       area.scrollLeft = startLeft - distance;
+
+      const elapsed = move.timeStamp - lastTime;
+      if (elapsed > 0) speed = 0.6 * ((lastX - move.clientX) / elapsed) + 0.4 * speed;
+      lastX = move.clientX;
+      lastTime = move.timeStamp;
     };
 
-    const endDrag = () => {
+    const endDrag = (end: globalThis.PointerEvent) => {
       window.removeEventListener("pointermove", drag);
       window.removeEventListener("pointerup", endDrag);
       window.removeEventListener("pointercancel", endDrag);
-      if (!isPaged || !hasDragged.current) return;
+      if (!hasDragged.current) return;
+      if (!isPaged) {
+        // 잠깐 멈췄다가 놓으면 미끄러지지 않는다.
+        if (end.timeStamp - lastTime < 80) glide(area, speed);
+        return;
+      }
 
       const width = area.clientWidth;
       const moved = area.scrollLeft - startLeft;
@@ -72,6 +111,7 @@ export function HorizontalScroll({
         event.preventDefault();
         event.stopPropagation();
       }}
+      onWheel={stopGlide}
       onScroll={onScroll}
       className={`scrollbar-none overflow-x-auto overscroll-x-contain select-none ${isPaged ? "snap-x snap-mandatory" : ""} ${className}`}
     >

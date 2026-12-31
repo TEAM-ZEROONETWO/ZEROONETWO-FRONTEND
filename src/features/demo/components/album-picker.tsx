@@ -27,7 +27,7 @@ export function AlbumPicker({ onClose, onOpenCamera, onSubmit }: AlbumPickerProp
       role="dialog"
       aria-modal
       aria-label="앨범 선택"
-      className="absolute inset-0 z-50 flex flex-col bg-white"
+      className="absolute inset-0 z-50 flex animate-demo-sheet-in flex-col bg-white in-data-closing:animate-demo-sheet-out"
     >
       <StatusBar />
       <div className="flex h-13 shrink-0 items-center gap-2 px-4">

@@ -14,7 +14,9 @@ export function Screen({ header, children, footer, mainClassName = "" }: ScreenP
     <div className="flex h-full flex-col bg-white">
       <StatusBar />
       {header}
-      <main className={`min-h-0 flex-1 scrollbar-none overflow-y-auto ${mainClassName}`}>
+      <main
+        className={`min-h-0 flex-1 animate-demo-screen scrollbar-none overflow-y-auto ${mainClassName}`}
+      >
         {children}
       </main>
       {footer}

@@ -16,7 +16,7 @@ export function CameraView({ onClose, onShoot }: CameraViewProps) {
       role="dialog"
       aria-modal
       aria-label="사진 촬영"
-      className="absolute inset-0 z-50 flex flex-col bg-black text-white"
+      className="absolute inset-0 z-50 flex animate-demo-fade-in flex-col bg-black text-white in-data-closing:animate-demo-fade-out"
     >
       <StatusBar tone="light" />
       <div className="flex h-[62px] shrink-0 items-center justify-between px-4 pb-1.5">

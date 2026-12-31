@@ -7,6 +7,7 @@ import type { ChatPhoto } from "@/features/demo/data/chats";
 import { HorizontalScroll } from "./horizontal-scroll";
 import { Photo } from "./photo";
 import { PhotoViewer } from "./photo-viewer";
+import { Presence } from "./presence";
 
 interface PhotoStripProps {
   photos: ChatPhoto[];
@@ -43,9 +44,15 @@ export function PhotoStrip({ photos, photoClassName, className = "" }: PhotoStri
           ))}
         </ul>
       </HorizontalScroll>
-      {openIndex !== null && (
-        <PhotoViewer photos={photos} initialIndex={openIndex} onClose={() => setOpenIndex(null)} />
-      )}
+      <Presence>
+        {openIndex !== null && (
+          <PhotoViewer
+            photos={photos}
+            initialIndex={openIndex}
+            onClose={() => setOpenIndex(null)}
+          />
+        )}
+      </Presence>
     </>
   );
 }

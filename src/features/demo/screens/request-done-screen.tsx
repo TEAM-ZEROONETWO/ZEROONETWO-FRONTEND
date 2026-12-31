@@ -29,7 +29,7 @@ export function RequestDoneScreen() {
       }
     >
       <div className="flex flex-col p-4 pt-5">
-        <span className="flex size-14 items-center justify-center rounded-full bg-demo-primary text-white">
+        <span className="flex size-14 animate-demo-pop items-center justify-center rounded-full bg-demo-primary text-white">
           <Icon name="check" size={32} />
         </span>
         <h2 className="pt-4 text-headline">견적을 요청했어요</h2>

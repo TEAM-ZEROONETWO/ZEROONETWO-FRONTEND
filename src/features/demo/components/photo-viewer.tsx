@@ -25,7 +25,7 @@ export function PhotoViewer({ photos, initialIndex, onClose }: PhotoViewerProps)
       role="dialog"
       aria-modal
       aria-label="사진 크게 보기"
-      className="absolute inset-0 z-50 flex flex-col bg-black text-white"
+      className="absolute inset-0 z-50 flex animate-demo-zoom-in flex-col bg-black text-white in-data-closing:animate-demo-zoom-out"
     >
       <StatusBar tone="light" />
       <div className="flex h-13 shrink-0 items-center px-4">
