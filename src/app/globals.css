@@ -1,1 +1,163 @@
 @import "tailwindcss";
+
+@theme {
+  /* 글자 크기: Figma "이사 앱" 텍스트 스타일 */
+  --text-headline: 24px;
+  --text-headline--line-height: 34px;
+  --text-headline--letter-spacing: -0.02em;
+  --text-headline--font-weight: 700;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.02em;
+  --text-title-lg--font-weight: 700;
+  --text-title: 16px;
+  --text-title--line-height: 24px;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 700;
+  --text-body: 15px;
+  --text-body--line-height: 23px;
+  --text-body--letter-spacing: -0.02em;
+  --text-caption: 13px;
+  --text-caption--line-height: 19px;
+  --text-caption--letter-spacing: -0.02em;
+  --text-label: 11px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: -0.02em;
+
+  /* 색: 데모 이사 앱에서만 쓴다 */
+  --color-demo-primary: #4150f5;
+  --color-demo-primary-soft: #eceffe;
+  --color-demo-primary-strong: #030e82;
+  --color-demo-title: #181a20;
+  --color-demo-description: #5d616c;
+  --color-demo-caption: #6f737e;
+  --color-demo-line: #e6e8ee;
+  --color-demo-line-strong: #ccced4;
+  --color-demo-surface: #f7f8fa;
+  --color-demo-chat: #f2f4fd;
+  --color-demo-fail: #d83a3a;
+  --color-demo-success: #1c8a5a;
+  --color-demo-success-soft: #e8f6ef;
+  --color-demo-star: #f59a23;
+  --color-demo-camera-control: #2a2c33;
+  --color-demo-tab-active: #101013;
+  --color-demo-search-from: #4b5cf0;
+  --color-demo-search-to: #6ba8f5;
+  --color-demo-lock-shade: #0a0d1a;
+  --color-demo-lock-caption: #383b45;
+
+  /* 모서리: xs는 태그와 말풍선 꼬리, lg는 말풍선과 바텀시트 */
+  --radius-demo-xs: 3px;
+  --radius-demo-lg: 20px;
+
+  /* 여백: 말풍선과 바텀시트의 좌우 안쪽 여백 */
+  --spacing-demo-inset: 19px;
+
+  --shadow-demo-bubble: 0 4px 16px rgb(23 26 77 / 0.05);
+  --shadow-demo-tab-bar: 0 4px 24px rgb(23 26 33 / 0.14);
+
+  /* 움직임: 데모 이사 앱에서만 쓴다. 사라지는 쪽 길이는 presence.tsx와 맞춘다. */
+  --ease-demo: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-demo-screen: demo-screen 320ms var(--ease-demo);
+  --animate-demo-fade-in: demo-fade 200ms ease-out;
+  --animate-demo-fade-out: demo-fade-out 200ms ease-in forwards;
+  --animate-demo-sheet-in: demo-sheet 360ms var(--ease-demo);
+  --animate-demo-sheet-out: demo-sheet-out 200ms ease-in forwards;
+  --animate-demo-zoom-in: demo-zoom 240ms var(--ease-demo);
+  --animate-demo-zoom-out: demo-zoom-out 200ms ease-in forwards;
+  --animate-demo-rise: demo-rise 360ms var(--ease-demo) backwards;
+  --animate-demo-pop: demo-pop 420ms var(--ease-demo) backwards;
+
+  @keyframes demo-screen {
+    from {
+      opacity: 0;
+      transform: translateX(var(--demo-screen-from, 0px));
+    }
+  }
+  @keyframes demo-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes demo-sheet {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes demo-zoom {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  /* 여는 것과 이름이 같으면 브라우저가 다시 재생하지 않아서 따로 둔다. */
+  @keyframes demo-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes demo-sheet-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes demo-zoom-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes demo-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes demo-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    60% {
+      transform: scale(1.08);
+    }
+  }
+}
+
+@layer base {
+  /* 누르는 동안 살짝 흐려져서 눌린 것을 알 수 있다. */
+  .demo-app :is(a, button) {
+    transition: opacity 120ms;
+  }
+  .demo-app :is(a, button):active {
+    opacity: 0.65;
+  }
+
+  .demo-app details {
+    interpolate-size: allow-keywords;
+  }
+  .demo-app details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 240ms var(--ease-demo),
+      content-visibility 240ms allow-discrete;
+  }
+  .demo-app details[open]::details-content {
+    height: auto;
+  }
+}
+
+/* 기기에서 움직임 줄이기를 켜면 바로 바뀐다. */
+@media (prefers-reduced-motion: reduce) {
+  .demo-app,
+  .demo-app *,
+  .demo-app ::details-content {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
