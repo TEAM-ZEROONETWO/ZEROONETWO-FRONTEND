@@ -31,7 +31,7 @@ export function MyReviewScreen() {
           {review.keywords.length > 0 && (
             <ul className="flex flex-wrap gap-1 text-caption font-medium text-demo-primary">
               {review.keywords.map((keyword) => (
-                <li key={keyword} className="rounded-[3px] bg-demo-primary-soft px-1.5 py-0.5">
+                <li key={keyword} className="rounded-demo-xs bg-demo-primary-soft px-1.5 py-0.5">
                   {keyword}
                 </li>
               ))}

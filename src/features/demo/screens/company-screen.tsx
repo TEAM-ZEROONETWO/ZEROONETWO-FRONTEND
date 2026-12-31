@@ -74,7 +74,7 @@ export function CompanyScreen({ company }: { company: Company }) {
         </ul>
         <ul className="flex gap-1 pl-8 text-caption font-medium whitespace-nowrap text-demo-primary">
           {COMPANY_DOCUMENTS.map((document) => (
-            <li key={document} className="rounded-[3px] bg-demo-primary-soft px-1.5 py-0.5">
+            <li key={document} className="rounded-demo-xs bg-demo-primary-soft px-1.5 py-0.5">
               {document}
             </li>
           ))}

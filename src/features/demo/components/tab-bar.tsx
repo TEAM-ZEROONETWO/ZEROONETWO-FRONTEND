@@ -21,7 +21,7 @@ export function TabBar({ active }: { active: "home" | "quotes" | "chats" }) {
             key={tab.id}
             href={tab.href}
             aria-current={isActive ? "page" : undefined}
-            className={`flex flex-1 flex-col items-center justify-center gap-[3px] rounded-full text-label font-medium ${isActive ? "bg-[#101013]/10" : ""}`}
+            className={`flex flex-1 flex-col items-center justify-center gap-[3px] rounded-full text-label font-medium ${isActive ? "bg-demo-tab-active/10" : ""}`}
           >
             <Icon name={isActive ? tab.activeIcon : tab.icon} />
             {tab.label}

@@ -18,7 +18,7 @@ export function HomeServices() {
         <button
           type="button"
           onClick={() => setOpenCategoryId("moving")}
-          className="flex h-12 w-full cursor-pointer items-center gap-3 rounded-full border-[1.5px] border-transparent bg-[linear-gradient(white,white),linear-gradient(90deg,#4b5cf0,#6ba8f5)] [background-clip:padding-box,border-box] bg-origin-border px-5 text-body text-demo-description"
+          className="flex h-12 w-full cursor-pointer items-center gap-3 rounded-full border-[1.5px] border-transparent bg-[linear-gradient(white,white),linear-gradient(90deg,var(--color-demo-search-from),var(--color-demo-search-to))] [background-clip:padding-box,border-box] bg-origin-border px-5 text-body text-demo-description"
         >
           <Icon name="search" size={20} className="text-demo-title" />
           어떤 도움이 필요하세요?

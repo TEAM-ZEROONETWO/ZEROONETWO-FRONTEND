@@ -40,6 +40,18 @@
   --color-demo-success-soft: #e8f6ef;
   --color-demo-star: #f59a23;
   --color-demo-camera-control: #2a2c33;
+  --color-demo-tab-active: #101013;
+  --color-demo-search-from: #4b5cf0;
+  --color-demo-search-to: #6ba8f5;
+  --color-demo-lock-shade: #0a0d1a;
+  --color-demo-lock-caption: #383b45;
+
+  /* 모서리: xs는 태그와 말풍선 꼬리, lg는 말풍선과 바텀시트 */
+  --radius-demo-xs: 3px;
+  --radius-demo-lg: 20px;
+
+  /* 여백: 말풍선과 바텀시트의 좌우 안쪽 여백 */
+  --spacing-demo-inset: 19px;
 
   --shadow-demo-bubble: 0 4px 16px rgb(23 26 77 / 0.05);
   --shadow-demo-tab-bar: 0 4px 24px rgb(23 26 33 / 0.14);

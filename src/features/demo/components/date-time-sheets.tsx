@@ -45,7 +45,7 @@ export function DateTimeSheets({ onClose, onSubmit, ...initial }: DateTimeSheets
 
   return (
     <BottomSheet title="시간 선택" onClose={onClose}>
-      <div className="px-[19px] pb-9">
+      <div className="px-demo-inset pb-9">
         {["오전", "오후"].map((period) => (
           <section key={period} className="flex flex-col gap-2 pt-4.5">
             <h3 className="text-caption text-demo-caption">{period}</h3>
@@ -98,7 +98,7 @@ function Calendar({ selected, onSelect }: { selected: string; onSelect: (date: s
   };
 
   return (
-    <div className="px-[19px] pb-9">
+    <div className="px-demo-inset pb-9">
       <div className="flex items-center justify-center gap-4.5 pt-6 pb-4">
         <button
           type="button"

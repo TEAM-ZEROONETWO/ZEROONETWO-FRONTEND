@@ -11,7 +11,7 @@ export type TagTone = keyof typeof TONES;
 /** 결제 방법처럼 정보를 덧붙이는 작은 표시 */
 export function Tag({ tone, children }: { tone: TagTone; children: ReactNode }) {
   return (
-    <span className={`rounded-[3px] px-[5px] py-px text-label font-medium ${TONES[tone]}`}>
+    <span className={`rounded-demo-xs px-[5px] py-px text-label font-medium ${TONES[tone]}`}>
       {children}
     </span>
   );

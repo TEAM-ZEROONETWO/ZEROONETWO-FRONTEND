@@ -4,12 +4,12 @@ import Link from "next/link";
 import { type FormEvent, Fragment, useEffect, useRef, useState } from "react";
 
 import { AlbumPicker } from "@/features/demo/components/album-picker";
-import { BottomSheet } from "@/features/demo/components/bottom-sheet";
+import { AttachSheet } from "@/features/demo/components/attach-sheet";
 import { CameraView } from "@/features/demo/components/camera-view";
+import { ChatBubble } from "@/features/demo/components/chat-bubble";
 import { SubHeader } from "@/features/demo/components/header";
 import { Icon } from "@/features/demo/components/icon";
 import { Photo } from "@/features/demo/components/photo";
-import { PhotoInput } from "@/features/demo/components/photo-input";
 import { PhotoViewer } from "@/features/demo/components/photo-viewer";
 import { Presence } from "@/features/demo/components/presence";
 import { Screen } from "@/features/demo/components/screen";
@@ -25,8 +25,6 @@ type Panel =
   | { type: "attach" | "camera" | "album" }
   | { type: "viewer"; photos: ChatPhoto[]; index: number }
   | null;
-
-const ATTACH_ROW = "flex h-14 w-full cursor-pointer items-center gap-3.5 text-body font-medium";
 
 export function ChatScreen({ chat, company }: { chat: Chat; company: Company }) {
   const [messages, setMessages] = useState(chat.messages);
@@ -118,7 +116,7 @@ export function ChatScreen({ chat, company }: { chat: Chat; company: Company }) 
                   {message.dateLabel}
                 </p>
               )}
-              <Message
+              <ChatBubble
                 message={message}
                 isNew={index >= chat.messages.length}
                 onOpenPhoto={(photos, index) => setPanel({ type: "viewer", photos, index })}
@@ -131,38 +129,12 @@ export function ChatScreen({ chat, company }: { chat: Chat; company: Company }) 
 
       <Presence>
         {panel?.type === "attach" && (
-          <BottomSheet title="사진 첨부" onClose={() => setPanel(null)}>
-            <div className="px-[19px] pb-10">
-              <button
-                type="button"
-                onClick={() => setPanel({ type: "camera" })}
-                className={ATTACH_ROW}
-              >
-                <Icon name="camera" className="text-demo-description" />
-                카메라로 촬영
-                <Icon name="next" size={18} className="ml-auto" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setPanel({ type: "album" })}
-                className={ATTACH_ROW}
-              >
-                <Icon name="image" className="text-demo-description" />
-                앨범에서 선택
-                <Icon name="next" size={18} className="ml-auto" />
-              </button>
-              <PhotoInput
-                onSelect={(urls) =>
-                  sendPhotos(urls.map((src) => ({ src, title: "첨부한 사진", takenAt: "" })))
-                }
-                className={ATTACH_ROW}
-              >
-                <Icon name="note" className="text-demo-description" />
-                파일에서 선택
-                <Icon name="next" size={18} className="ml-auto" />
-              </PhotoInput>
-            </div>
-          </BottomSheet>
+          <AttachSheet
+            onClose={() => setPanel(null)}
+            onOpenCamera={() => setPanel({ type: "camera" })}
+            onOpenAlbum={() => setPanel({ type: "album" })}
+            onSubmit={sendPhotos}
+          />
         )}
       </Presence>
       <Presence>
@@ -189,57 +161,5 @@ export function ChatScreen({ chat, company }: { chat: Chat; company: Company }) 
         )}
       </Presence>
     </>
-  );
-}
-
-interface MessageProps {
-  message: ChatMessage;
-  /** 방금 보낸 말 */
-  isNew: boolean;
-  onOpenPhoto: (photos: ChatPhoto[], index: number) => void;
-}
-
-function Message({ message, isNew, onOpenPhoto }: MessageProps) {
-  const isMine = message.from === "me";
-
-  return (
-    <div
-      className={`flex items-end gap-1.5 ${isMine ? "flex-row-reverse" : ""} ${isNew ? "animate-demo-rise" : ""}`}
-    >
-      {message.text && (
-        <p
-          className={`max-w-[248px] rounded-[20px] text-body wrap-anywhere ${isMine ? "rounded-tr-sm bg-demo-primary-strong px-[19px] py-3.5 text-white shadow-demo-bubble" : "rounded-tl-[3px] bg-white px-3.5 py-2.5"}`}
-        >
-          {message.text}
-        </p>
-      )}
-      {message.photos && (
-        <div className="flex flex-col gap-1.5">
-          {message.photos.map((photo, index) => (
-            <button
-              key={photo.src}
-              type="button"
-              aria-label={`${photo.title} 크게 보기`}
-              onClick={() => onOpenPhoto(message.photos ?? [], index)}
-              className="cursor-pointer"
-            >
-              <Photo
-                src={photo.src}
-                alt={photo.title}
-                width={240}
-                height={180}
-                className="h-[142px] w-[190px] rounded-xl"
-              />
-            </button>
-          ))}
-        </div>
-      )}
-      <span
-        className={`text-label font-medium whitespace-nowrap text-demo-caption ${isMine ? "text-right" : ""}`}
-      >
-        {message.isRead && <span className="block">읽음</span>}
-        {message.time}
-      </span>
-    </div>
   );
 }

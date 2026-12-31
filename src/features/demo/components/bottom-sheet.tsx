@@ -36,9 +36,9 @@ export function BottomSheet({ title, onClose, children, className = "" }: Bottom
         role="dialog"
         aria-modal
         aria-label={title}
-        className={`relative flex max-h-[calc(100%-60px)] animate-demo-sheet-in flex-col overflow-y-auto rounded-t-[20px] bg-white pt-7 in-data-closing:animate-demo-sheet-out ${className}`}
+        className={`relative flex max-h-[calc(100%-60px)] animate-demo-sheet-in flex-col overflow-y-auto rounded-t-demo-lg bg-white pt-7 in-data-closing:animate-demo-sheet-out ${className}`}
       >
-        <div className="flex shrink-0 items-center justify-between px-[19px] pb-3">
+        <div className="flex shrink-0 items-center justify-between px-demo-inset pb-3">
           <h2 className="text-title-lg">{title}</h2>
           <button
             ref={closeRef}

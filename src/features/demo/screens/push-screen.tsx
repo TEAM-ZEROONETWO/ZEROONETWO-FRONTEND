@@ -15,7 +15,7 @@ export function PushScreen({ push }: { push: PushNotification }) {
         height={1200}
         className="absolute inset-0 size-full"
       />
-      <div aria-hidden className="absolute inset-0 bg-[#0a0d1a]/12" />
+      <div aria-hidden className="absolute inset-0 bg-demo-lock-shade/12" />
       <Image
         src="/demo/status-bar-lock.svg"
         alt=""
@@ -47,7 +47,7 @@ export function PushScreen({ push }: { push: PushNotification }) {
               <strong className="text-[15px]/[21px] font-bold tracking-[-0.02em]">
                 {push.title}
               </strong>
-              <span className="text-caption text-[#383b45]">지금</span>
+              <span className="text-caption text-demo-lock-caption">지금</span>
             </span>
             <span className="text-body">{push.text}</span>
           </span>

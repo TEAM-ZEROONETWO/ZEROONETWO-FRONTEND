@@ -27,7 +27,7 @@ export function ChecklistScreen() {
         <h2 className="text-headline">
           {MOVING_ITEMS.length}개 중 {checkedCount}개 확인했어요
         </h2>
-        <div className="h-1.5 overflow-hidden rounded-[3px] bg-demo-line">
+        <div className="h-1.5 overflow-hidden rounded-demo-xs bg-demo-line">
           <div
             className="h-full bg-demo-primary transition-[width] duration-500 ease-demo"
             style={{ width: `${(checkedCount / MOVING_ITEMS.length) * 100}%` }}

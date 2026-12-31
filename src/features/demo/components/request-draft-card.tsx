@@ -22,7 +22,7 @@ export function RequestDraftCard() {
           <div className="flex flex-1 flex-col gap-2.5">
             <p className="flex items-center gap-1.5 text-body font-medium">
               {request.service}
-              <span className="rounded-[3px] bg-demo-surface px-1.5 py-px text-caption text-demo-description">
+              <span className="rounded-demo-xs bg-demo-surface px-1.5 py-px text-caption text-demo-description">
                 {progress}%
               </span>
             </p>

@@ -173,7 +173,7 @@ export function RequestScreen() {
 
 function Question({ children }: { children: ReactNode }) {
   return (
-    <p className="max-w-[268px] animate-demo-rise rounded-[20px] rounded-tl-sm bg-white px-[19px] py-3.5 text-body shadow-demo-bubble">
+    <p className="max-w-[268px] animate-demo-rise rounded-demo-lg rounded-tl-sm bg-white px-demo-inset py-3.5 text-body shadow-demo-bubble">
       {children}
     </p>
   );
@@ -182,7 +182,7 @@ function Question({ children }: { children: ReactNode }) {
 function Answer({ children, onEdit }: { children: ReactNode; onEdit?: () => void }) {
   return (
     <div className="flex animate-demo-rise flex-col items-end gap-[5px] self-end py-2">
-      <p className="rounded-[20px] rounded-tr-sm bg-demo-primary-strong px-[19px] py-3.5 text-body text-white shadow-demo-bubble">
+      <p className="rounded-demo-lg rounded-tr-sm bg-demo-primary-strong px-demo-inset py-3.5 text-body text-white shadow-demo-bubble">
         {children}
       </p>
       {onEdit && (
@@ -207,7 +207,7 @@ interface AnswerCardProps {
 function AnswerCard({ title, children, className = "" }: AnswerCardProps) {
   return (
     <section
-      className={`flex w-[268px] animate-demo-rise flex-col rounded-[20px] rounded-tl-[3px] bg-white px-[19px] pt-3.5 pb-4 text-body shadow-demo-bubble ${className}`}
+      className={`flex w-[268px] animate-demo-rise flex-col rounded-demo-lg rounded-tl-demo-xs bg-white px-demo-inset pt-3.5 pb-4 text-body shadow-demo-bubble ${className}`}
     >
       {title && <h2>{title}</h2>}
       {children}
