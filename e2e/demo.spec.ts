@@ -1,15 +1,30 @@
 import { expect, test } from "@playwright/test";
 
-test("쇼핑몰에서 에이전트 대화창을 열고 닫는다", async ({ page }) => {
-  await page.goto("/");
-  const chat = page.getByRole("region", { name: /대화창/ });
-  await expect(chat).toBeHidden();
+test("작성하던 이사 신청을 마치고 받은 견적으로 예약한다", async ({ page }) => {
+  await page.goto("/request");
+  await page.getByRole("button", { name: "네, 조율할 수 있어요" }).click();
+  await page.getByRole("button", { name: "7개 선택 완료" }).click();
+  await page.getByRole("button", { name: "견적 요청하기" }).click();
+  await expect(page).toHaveURL("/request/done");
 
-  await page.getByRole("button", { name: "문의하기" }).click();
-  await expect(chat).toBeVisible();
+  await page.getByRole("link", { name: "받은 견적 보기" }).click();
+  await page.getByRole("link", { name: /한결이사/ }).click();
+  await page.getByRole("button", { name: "42만원에 예약" }).click();
 
-  await page.getByRole("button", { name: "닫기" }).click();
-  await expect(chat).toBeHidden();
+  await expect(page).toHaveURL("/quotes/bookings");
+  await expect(page.getByText("예약 확정")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "한결이사" })).toBeVisible();
+});
+
+test("이사 후 체크리스트에서 짐을 확인하면 개수가 바뀐다", async ({ page }) => {
+  await page.goto("/move/checklist");
+  await expect(page.getByRole("heading", { name: "7개 중 5개 확인했어요" })).toBeVisible();
+
+  await page.getByRole("button", { name: /27인치 모니터/ }).click();
+  await expect(page.getByRole("heading", { name: "7개 중 6개 확인했어요" })).toBeVisible();
+
+  await page.getByRole("link", { name: "저장하기" }).click();
+  await expect(page.getByRole("link", { name: /짐 체크리스트/ })).toContainText("6/7");
 });
 
 test("없는 주소로 가면 404 화면에서 처음으로 돌아갈 수 있다", async ({ page }) => {

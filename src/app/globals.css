@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@theme {
+  /* 글자 크기: Figma "이사 앱" 텍스트 스타일 */
+  --text-headline: 24px;
+  --text-headline--line-height: 34px;
+  --text-headline--letter-spacing: -0.02em;
+  --text-headline--font-weight: 700;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.02em;
+  --text-title-lg--font-weight: 700;
+  --text-title: 16px;
+  --text-title--line-height: 24px;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 700;
+  --text-body: 15px;
+  --text-body--line-height: 23px;
+  --text-body--letter-spacing: -0.02em;
+  --text-caption: 13px;
+  --text-caption--line-height: 19px;
+  --text-caption--letter-spacing: -0.02em;
+  --text-label: 11px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: -0.02em;
+
+  /* 색: 데모 이사 앱에서만 쓴다 */
+  --color-demo-primary: #4150f5;
+  --color-demo-primary-soft: #eceffe;
+  --color-demo-primary-strong: #030e82;
+  --color-demo-title: #181a20;
+  --color-demo-description: #5d616c;
+  --color-demo-caption: #6f737e;
+  --color-demo-line: #e6e8ee;
+  --color-demo-line-strong: #ccced4;
+  --color-demo-surface: #f7f8fa;
+  --color-demo-chat: #f2f4fd;
+  --color-demo-fail: #d83a3a;
+  --color-demo-success: #1c8a5a;
+  --color-demo-success-soft: #e8f6ef;
+  --color-demo-star: #f59a23;
+  --color-demo-camera-control: #2a2c33;
+
+  --shadow-demo-bubble: 0 4px 16px rgb(23 26 77 / 0.05);
+  --shadow-demo-tab-bar: 0 4px 24px rgb(23 26 33 / 0.14);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
